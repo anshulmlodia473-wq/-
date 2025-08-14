@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Golu molu ✨</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: pink;
+        font-family: 'Comic Sans MS', cursive;
+        overflow-x: hidden;
+    }
+    .bubbles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+    }
+    .bubble {
+        position: absolute;
+        bottom: -100px;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+        animation: rise 10s infinite ease-in;
+    }
+    @keyframes rise {
+        0% {transform: translateY(0);}
+        100% {transform: translateY(-110vh);}
+    }
+    .page {
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+    .page.active {
+        display: block;
+    }
+    button {
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        font-size: 18px;
+        border-radius: 25px;
+        cursor: pointer;
+        box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+        margin-top: 20px;
+    }
+    button:hover {
+        background-color: #ff1493;
+    }
+    img {
+        max-width: 90%;
+        margin: 10px 0;
+        border-radius: 15px;
+    }
+    h1, h2 {
+        color: #d63384;
+    }
+</style>
+</head>
+<body>
+
+<div class="bubbles"></div>
+
+<div id="page1" class="page active">
+    <h1>Good Morning Golu molu ✨</h1>
+    <button onclick="nextPage(2)">Tap Here 💖</button>
+</div>
+
+<div id="page2" class="page">
+    <h2>Here’s Shinchan for you 😄</h2>
+    <img src="https://media.tenor.com/XmPzA8rj0y4AAAAM/shinchan-shinchan-run.gif" alt="Shinchan">
+    <img src="https://media.tenor.com/I0OIJWlIRbkAAAAM/shinchan-shin-chan.gif" alt="Shinchan">
+    <img src="https://media.tenor.com/wv3tEAXePfgAAAAM/shinchan-crying.gif" alt="Shinchan">
+    <br>
+    <button onclick="nextPage(3)">Tap Again ✨</button>
+</div>
+
+<div id="page3" class="page">
+    <h2>For my sweetest Noor ✨</h2>
+    <p>Good morning my Golu molu 💖  
+    You’re the sunshine in my life,  
+    the reason behind my smiles,  
+    and my happiest thought every morning 🌸</p>
+    <img src="https://media.tenor.com/wD2bVqMZpV0AAAAM/cute-baby.gif" alt="Baby">
+    <img src="https://media.tenor.com/zZKfPaW2CjgAAAAM/cute-baby-smile.gif" alt="Baby">
+    <img src="https://media.tenor.com/Rf2dAaxW6e8AAAAM/cute-baby-love.gif" alt="Baby">
+</div>
+
+<script>
+    function nextPage(pageNumber) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + pageNumber).classList.add('active');
+    }
+
+    function createBubbles() {
+        const bubblesContainer = document.querySelector('.bubbles');
+        for (let i = 0; i < 20; i++) {
+            let bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            let size = Math.random() * 60 + 20;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            bubblesContainer.appendChild(bubble);
+        }
+    }
+    createBubbles();
+</script>
+
+</body>
+</html>
